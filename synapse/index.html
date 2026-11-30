@@ -229,7 +229,6 @@ body[data-accent="lime"]   { --accent: var(--lime); }
 .release-big { font-size: clamp(48px, 11vw, 140px); line-height: 1; color: var(--accent); }
 .release-note { margin-top: 18px; font-size: 17px; color: #e2e2e2; }
 #release .sec-label { margin-bottom: clamp(24px, 4vw, 44px); }
-.tw-off { visibility: hidden; }
 .btn-release { --c: var(--lime); font-size: clamp(26px, 4vw, 48px); padding: 16px 36px; }
 
 
@@ -381,9 +380,6 @@ html.js .reveal.visible { opacity: 1; transform: none; }
 <script src="/otan-id.js"></script>
 <script>
 (function(){
-  var DURATION = 500;
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
   var io = new IntersectionObserver(function(entries){
     entries.forEach(function(entry){
       if (entry.isIntersecting) {
@@ -417,18 +413,7 @@ html.js .reveal.visible { opacity: 1; transform: none; }
     });
   }, { threshold: 0.15 });
 
-  document.querySelectorAll('.p-badge span, .p-title span, .p-sub, .sec-label, .sec-title, .sec-desc, .tile-title, .tile-desc, .tile-stat, .p-stat-label, .ctx-head, .cd-label, .link-platform, .link-handle').forEach(function(el){
-    var text = el.textContent;
-    var on = document.createElement('span');
-    var off = document.createElement('span');
-    off.className = 'tw-off';
-    off.textContent = text;
-    el.textContent = '';
-    el.appendChild(on);
-    el.appendChild(off);
-    el._on = on; el._off = off; el._text = text;
-    tio.observe(el);
-  });
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
 })();
 </script>
 </body>
