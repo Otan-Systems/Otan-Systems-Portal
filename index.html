@@ -830,7 +830,7 @@ function prepType(elm, delay) {
   const caret = document.createElement('span');
   caret.className = 'tw-caret';
   caret.setAttribute('aria-hidden', 'true');
-  const dur = Math.max(350, Math.min(total * 40, 1100));
+  const dur = Math.max(60, Math.min(total * 20, 140));
   anim.tasks.add({ segs, total, caret, dur, start: performance.now() + delay, n: -1 });
 }
 
@@ -891,7 +891,7 @@ function playIn(...roots) {
       duration: 600, delay: Math.min(i * 90, 700), easing: 'ease-out', fill: 'backwards',
     }));
   });
-  collect(roots, TYPE_SEL).forEach((e, i) => prepType(e, Math.min(i * 80, 1400)));
+  collect(roots, TYPE_SEL).forEach((e, i) => prepType(e, Math.min(i * 10, 120)));
   if (anim.tasks.size) anim.raf = requestAnimationFrame(tick);
 }
 
