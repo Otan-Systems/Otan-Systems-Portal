@@ -591,9 +591,6 @@ body[data-view="signup"] footer, body[data-view="login"] footer, body[data-view=
 
 /* ════════════ CONFIG ════════════ */
 
-/* Чтобы добавить карточку — добавь один объект в нужный массив.
-   Цвет подбирается автоматически по кругу (orange → blue → white → lime),
-   длинное описание само делает карточку шире. Свой цвет: color: 'lime' | 'blue' | 'orange' | 'white'. */
 const PRODUCTS = [
   { tag: 'Coding · LLM', name: 'Azat AI',
     desc: 'Precision-built AI for System & Embedded Development. Long context, RAG-powered, specialized.',
@@ -601,6 +598,9 @@ const PRODUCTS = [
   { tag: 'Video', name: 'Synapse AI',
     desc: 'Text, image, or reference — Synapse turns it into finished 4K video in minutes.',
     href: '/synapse', url: 'otansystems.com/synapse' },
+  { tag: 'Chess', name: 'Odyssey',
+    desc: 'Open-source 3000+ Elo chess bot. Built for everyone: enthusiasts and professionals.',
+    href: '/odyssey', url: 'otansystems.com/odyssey' },
 ];
 const POLICIES = [
   { tag: 'Otan ID · Docs', name: 'Privacy & Policy',
@@ -614,7 +614,7 @@ const POLICIES = [
     href: '/synapse/reference', url: 'otansystems.com/synapse/reference' },
 ];
 const COLORS = ['orange', 'blue', 'white', 'lime'];
-const WIDE_AFTER = 140; // символов описания, после которых карточка занимает 2 колонки
+const WIDE_AFTER = 140;
 
 /* ════════════ HELPERS ════════════ */
 const $  = (s, r = document) => r.querySelector(s);
