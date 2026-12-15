@@ -171,60 +171,37 @@ h1:focus { outline: none; }
   .products { padding-bottom: 150px; }
 }
 
-.auth {
-  --t: var(--ink);
-  min-height: 100svh; padding: clamp(20px, 4vw, 52px);
-  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); column-gap: clamp(24px, 5vw, 80px);
-}
-#v-signup { --t: var(--ink); }
-#v-login  { --t: var(--ink); }
-#v-reset  { --t: var(--ink); }
-.auth-h { font-size: clamp(40px, 7vw, 84px); line-height: 1.05; color: var(--t); }
-.back {
-  display: block; font-size: clamp(18px, 2.4vw, 30px); color: var(--t); background: none; border: 0;
-  padding: 0; margin: 10px 0 clamp(18px, 3vw, 34px); cursor: pointer; text-align: left;
-}
-.field {
-  position: relative; display: block; margin-top: 16px; background: var(--bg);
-  border: 6px solid var(--t); border-radius: 22px; padding: 14px 26px 14px;
-}
-.field:focus-within { outline: 3px solid var(--ink); outline-offset: 3px; }
-.field input {
-  display: block; width: 100%; background: none; border: 0; padding: 4px 0; margin: 0;
-  color: var(--ink); font-size: clamp(26px, 4vw, 46px); outline: none; min-width: 0;
-}
-.field input::placeholder { color: var(--ink); opacity: .65; }
-.field.has-sq input { padding-right: 44px; }
-.vshow { font-size: clamp(26px, 4vw, 46px); padding: 4px 44px 4px 0; user-select: all; word-break: break-all; }
-.hints { list-style: none; margin: 4px 0 0; padding: 0; font-size: clamp(13px, 1.5vw, 17px); line-height: 1.45; }
-.hints li { color: var(--ink); transition: color .15s ease; }
-.hints li.good { color: var(--ink); font-weight: 600; }
-.hints li.bad  { color: var(--red); }
-.sq {
-  position: absolute; right: 12px; top: 10px; width: 32px; height: 32px; padding: 0;
-  display: grid; place-items: center; background: var(--t); border: 2px solid var(--bg); border-radius: 9px; cursor: pointer;
-  transition: transform .2s ease;
-}
-.sq:hover { transform: scale(.9); }
-.sq svg { width: 18px; height: 18px; stroke: var(--bg); fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.sq .i-check { display: none; }
-.sq.done .i-main { display: none; }
-.sq.done .i-check { display: block; }
-
-.auth-side { display: flex; flex-direction: column; justify-content: flex-end; }
-.status { min-height: 1.4em; margin-bottom: 10px; text-align: center; font-size: clamp(15px, 1.8vw, 22px); color: var(--red); }
-.status.ok { color: var(--ink); }
-.submit {
-  width: 100%; background: var(--bg); color: var(--ink); font-size: clamp(28px, 4vw, 52px);
-  border: 6px solid var(--ink); border-radius: 22px; padding: 14px; cursor: pointer;
-  transition: transform .2s ease;
-}
-.submit:hover:not(:disabled) { transform: scale(.97); }
-.submit:disabled { opacity: .55; cursor: progress; }
-@media (max-width: 860px) {
-  .auth { grid-template-columns: 1fr; }
-  .auth-side { margin-top: 22px; }
-}
+.authv { background: linear-gradient(rgba(0, 0, 0, .4), rgba(0, 0, 0, .4)), #000 var(--bg-hero) center / cover no-repeat; color: #fff; font-family: var(--f-ui); }
+.auth { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 84px 20px 36px; }
+.auth-main, .auth-side { width: min(100%, 330px); }
+.auth .auth-h { font-family: var(--f-head); font-size: clamp(26px, 3vw, 32px); line-height: 1.1; text-align: center; color: #fff; }
+.auth .back { display: block; margin: 6px auto 18px; font-size: 13px; font-weight: 400; color: rgba(255, 255, 255, .65); text-align: center; transition: color .2s ease; }
+.auth .back:hover { color: #fff; }
+.auth .field + .back { margin: 16px auto 0; }
+.auth .field { position: relative; display: block; margin-top: 10px; padding: 7px 14px; border-radius: 14px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .26); transition: border-color .25s ease, background .25s ease; }
+.auth .field:focus-within { border-color: #fff; background: rgba(255, 255, 255, .1); }
+.auth .field input { display: block; width: 100%; min-width: 0; margin: 0; padding: 5px 0; background: none; border: 0; outline: none; color: #fff; font-size: 15px; text-align: center; }
+.auth .field input::placeholder { color: #fff; opacity: .45; }
+.auth .field.has-sq { padding-left: 42px; padding-right: 42px; }
+.auth .vshow { padding: 5px 0; font-size: 17px; letter-spacing: .08em; text-align: center; user-select: all; word-break: break-all; }
+.auth .hints { list-style: none; margin: 2px 0 0; padding: 0; font-size: 11.5px; line-height: 1.5; text-align: center; }
+.auth .hints li { color: rgba(255, 255, 255, .5); transition: color .15s ease; }
+.auth .hints li.good { color: #fff; font-weight: 600; }
+.auth .hints li.bad { color: #ff8b94; }
+.auth .sq { position: absolute; right: 8px; top: 7px; width: 28px; height: 28px; padding: 0; display: grid; place-items: center; background: #fff; border: 0; border-radius: 8px; cursor: pointer; transition: transform .2s ease; }
+.auth .sq:hover { transform: scale(.92); }
+.auth .sq svg { width: 15px; height: 15px; stroke: #0a0a14; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.auth .sq .i-check { display: none; }
+.auth .sq.done .i-main { display: none; }
+.auth .sq.done .i-check { display: block; }
+.auth-side { margin-top: 6px; }
+.auth .status { min-height: 1.3em; margin: 14px 0 10px; text-align: center; font-size: 12.5px; color: #ff8b94; }
+.auth .status.ok { color: #fff; }
+.auth .submit { width: 100%; padding: 11px; border-radius: 999px; font-size: 15px; font-weight: 600; letter-spacing: 0; font-family: var(--f-ui); background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, .75); cursor: pointer; transition: background .25s ease, color .25s ease, transform .2s ease; }
+.auth .submit:hover:not(:disabled) { background: #fff; color: #0a0a14; }
+.auth .submit:disabled { opacity: .55; cursor: progress; }
+.auth .legal { margin-top: 12px; text-align: center; font-size: 11.5px; line-height: 1.4; color: rgba(255, 255, 255, .55); }
+.auth .legal a { color: #fff; }
 
 .page { max-width: 1280px; margin: 0 auto; min-height: 100svh; padding: clamp(20px, 4vw, 52px); }
 .page .auth-h { color: var(--c); }
@@ -254,47 +231,105 @@ h1, h2, h3, .submit { font-weight: 800; letter-spacing: -.02em; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+html { overscroll-behavior: none; }
+* { -webkit-tap-highlight-color: transparent; }
+.back { display: block; font-size: clamp(18px, 2.4vw, 30px); color: var(--ink); background: none; border: 0; padding: 0; margin: 10px 0 clamp(18px, 3vw, 34px); cursor: pointer; text-align: left; }
+.auth-h { font-size: clamp(40px, 7vw, 84px); line-height: 1.05; color: var(--ink); }
+.page .auth-h { color: var(--c); }
+.page .back { color: var(--c); }
+
+body:is([data-view="welcome"], [data-view="products"], [data-view="signup"], [data-view="login"], [data-view="reset"]) { background: #000; overscroll-behavior: none; }
+body:is([data-view="welcome"], [data-view="products"]) { position: fixed; inset: 0; width: 100%; overflow: hidden; touch-action: none; }
+.landing, .hd, .site-foot { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.hd, .site-foot { font-family: var(--f-ui); color: #fff; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .4s ease, visibility 0s linear .4s; }
+body:is([data-view="welcome"], [data-view="products"], [data-view="signup"], [data-view="login"], [data-view="reset"]) .hd,
+body:is([data-view="welcome"], [data-view="products"]) .site-foot { opacity: 1; visibility: visible; pointer-events: auto; transition-delay: 0s; }
+.hd :focus-visible, .site-foot :focus-visible, .authv :focus-visible, .landing :focus-visible { outline-color: #fff; }
+.view.landing { height: 100svh; overflow: hidden; }
+.hero { height: 100%; min-height: 0; }
+.products {
+  position: relative; height: 100%; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: safe center;
+  padding: clamp(112px, 16svh, 150px) clamp(16px, 3vw, 40px) clamp(100px, 14svh, 130px); overflow: hidden;
+  background: #0b1220 var(--bg-products) center / cover no-repeat;
+}
+@media (pointer: fine) { .products { overflow-y: auto; } }
+.p-back {
+  position: absolute; top: clamp(64px, 9svh, 92px); left: 50%; transform: translateX(-50%); width: 38px; height: 38px; padding: 0;
+  display: grid; place-items: center; border-radius: 50%; cursor: pointer; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .28);
+  transition: background .2s ease, transform .2s ease;
+}
+.p-back:hover { background: rgba(255, 255, 255, .22); transform: translateX(-50%) scale(.94); }
+.p-back svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pager { margin-top: 20px; }
+
+@media (max-width: 640px) {
+  .products { padding: 112px 16px 112px; }
+  .pgrid { gap: 12px; }
+  .pcard { min-height: 104px; border-radius: 24px; border-width: 3px; }
+  .pcard-main { padding: 12px 16px 14px; gap: 6px; border-radius: 20px; }
+  .pcard-main::after { border-radius: 20px; }
+  .pcard-head { padding-right: 82px; }
+  .pcard-name { font-size: 19px; }
+  .pcard-desc { font-size: 12.5px; -webkit-line-clamp: 3; }
+  .pcard-terms { top: 10px; right: 10px; padding: 6px 14px; font-size: 13px; }
+  .site-foot { padding: 22px 16px calc(16px + env(safe-area-inset-bottom)); gap: 8px 18px; }
+}
+@media (max-height: 560px) and (max-width: 940px) {
+  .products { padding-top: 96px; padding-bottom: 90px; }
+  .p-back { top: 56px; width: 32px; height: 32px; }
+  .hero-top { top: 76px; }
+}
 </style>
 </head>
 <body>
 
-<main>
-<section class="view active landing" id="v-welcome">
-  <header class="hd">
-    <div class="hd-left">
-      <div class="hd-user" id="hdUser" hidden>
-        <button class="hd-userbtn" id="hdUserBtn" type="button" aria-haspopup="true" aria-expanded="false">
-          <svg class="hd-ico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="9.5" r="6"/><path d="M4.5 29v-2c0-5.5 5-9 11.5-9s11.5 3.5 11.5 9v2z"/></svg>
-          <span class="hd-name" id="hdName"></span>
-        </button>
-        <div class="hd-menu" id="hdMenu" role="menu">
-          <button class="hd-item" type="button" role="menuitem" data-act="logout" data-i18n="logout"></button>
-          <button class="hd-item danger" type="button" role="menuitem" data-act="delete" data-i18n="delete"></button>
-          <div class="hd-collapse" id="hdCollapse"><div><div class="hd-confirm">
-            <p data-i18n="deleteQ"></p>
-            <div class="hd-actions">
-              <button class="hd-btn danger" type="button" data-act="confirm" data-i18n="delete"></button>
-              <button class="hd-btn" type="button" data-act="cancel" data-i18n="cancel"></button>
-            </div>
-            <div class="hd-err" id="hdErr" role="alert"></div>
-          </div></div></div>
-        </div>
+<header class="hd">
+  <div class="hd-left">
+    <div class="hd-user" id="hdUser" hidden>
+      <button class="hd-userbtn" id="hdUserBtn" type="button" aria-haspopup="true" aria-expanded="false">
+        <svg class="hd-ico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="9.5" r="6"/><path d="M4.5 29v-2c0-5.5 5-9 11.5-9s11.5 3.5 11.5 9v2z"/></svg>
+        <span class="hd-name" id="hdName"></span>
+      </button>
+      <div class="hd-menu" id="hdMenu" role="menu">
+        <button class="hd-item" type="button" role="menuitem" data-act="logout" data-i18n="logout"></button>
+        <button class="hd-item danger" type="button" role="menuitem" data-act="delete" data-i18n="delete"></button>
+        <div class="hd-collapse" id="hdCollapse"><div><div class="hd-confirm">
+          <p data-i18n="deleteQ"></p>
+          <div class="hd-actions">
+            <button class="hd-btn danger" type="button" data-act="confirm" data-i18n="delete"></button>
+            <button class="hd-btn" type="button" data-act="cancel" data-i18n="cancel"></button>
+          </div>
+          <div class="hd-err" id="hdErr" role="alert"></div>
+        </div></div></div>
       </div>
     </div>
+  </div>
 
-    <div class="lang" id="lang" role="radiogroup" aria-label="Language">
-      <span class="lang-thumb" aria-hidden="true"></span>
-      <button type="button" role="radio" aria-checked="true" data-lang="en"><span class="l-long">English</span><span class="l-short">EN</span></button>
-      <button type="button" role="radio" aria-checked="false" data-lang="ru"><span class="l-long">Russian</span><span class="l-short">RU</span></button>
-      <button type="button" role="radio" aria-checked="false" data-lang="es"><span class="l-long">Español</span><span class="l-short">ES</span></button>
-    </div>
+  <div class="lang" id="lang" role="radiogroup" aria-label="Language">
+    <span class="lang-thumb" aria-hidden="true"></span>
+    <button type="button" role="radio" aria-checked="true" data-lang="en"><span class="l-long">English</span><span class="l-short">EN</span></button>
+    <button type="button" role="radio" aria-checked="false" data-lang="ru"><span class="l-long">Russian</span><span class="l-short">RU</span></button>
+    <button type="button" role="radio" aria-checked="false" data-lang="es"><span class="l-long">Español</span><span class="l-short">ES</span></button>
+  </div>
 
-    <nav class="hd-right" id="hdAuth" aria-label="Account">
-      <a href="#signup" target="_self" data-i18n="signup"></a><span aria-hidden="true">/</span><a href="#login" target="_self" data-i18n="login"></a>
-    </nav>
-  </header>
+  <nav class="hd-right" id="hdAuth" aria-label="Account">
+    <a href="#signup" target="_self" data-i18n="signup"></a><span aria-hidden="true">/</span><a href="#login" target="_self" data-i18n="login"></a>
+  </nav>
+</header>
 
-  <section class="hero" id="hero">
+<footer class="site-foot">
+  <a href="#privacy" target="_self">Otan ID</a>
+  <a href="https://github.com/Otan-Systems" target="_self">GitHub</a>
+  <a href="https://www.instagram.com/otan_systems" target="_self">Instagram</a>
+  <a href="https://www.linkedin.com/in/aidarkhan-mansur" target="_self">LinkedIn</a>
+  <a href="https://medium.com/@otan-systems" target="_self">Medium</a>
+  <a href="mailto:otan-systems@proton.me" target="_self" data-i18n="sales"></a>
+</footer>
+
+<main>
+<section class="view active landing" id="v-welcome">
+  <div class="hero" id="hero">
     <div class="hero-top">
       <h1 class="hero-title" id="heroTitle" tabindex="-1">
         <span class="tw-ghost" id="twGhost" aria-hidden="true"></span>
@@ -311,25 +346,20 @@ h1, h2, h3, .submit { font-weight: 800; letter-spacing: -.02em; }
         <circle cx="92" cy="26" r="3" fill="#fff" stroke="none"/>
       </svg>
     </button>
-  </section>
-
-  <section class="products" id="products">
-    <div class="pgrid" id="pgrid"></div>
-    <nav class="pager" id="pager" hidden></nav>
-  </section>
-
-  <footer class="site-foot">
-    <a href="#privacy" target="_self">Otan ID</a>
-    <a href="https://github.com/Otan-Systems" target="_self">GitHub</a>
-    <a href="https://www.instagram.com/otan_systems" target="_self">Instagram</a>
-    <a href="https://www.linkedin.com/in/aidarkhan-mansur" target="_self">LinkedIn</a>
-    <a href="https://medium.com/@otan-systems" target="_self">Medium</a>
-    <a href="mailto:otan-systems@proton.me" target="_self" data-i18n="sales"></a>
-    <a href="mailto:otan-systems@proton.me" target="_self" data-i18n="support"></a>
-  </footer>
+  </div>
 </section>
 
-<section class="view" id="v-signup">
+<section class="view landing" id="v-products">
+  <div class="products" id="products">
+    <button class="p-back" id="pBack" type="button" data-go="welcome">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg>
+    </button>
+    <div class="pgrid" id="pgrid"></div>
+    <nav class="pager" id="pager" hidden></nav>
+  </div>
+</section>
+
+<section class="view authv" id="v-signup">
   <div class="auth" data-form="signup">
     <div class="auth-main">
       <h1 class="auth-h" tabindex="-1">&gt; Signing Up</h1>
@@ -371,7 +401,7 @@ h1, h2, h3, .submit { font-weight: 800; letter-spacing: -.02em; }
   </div>
 </section>
 
-<section class="view" id="v-login">
+<section class="view authv" id="v-login">
   <div class="auth" data-form="login">
     <div class="auth-main">
       <h1 class="auth-h" tabindex="-1">&gt; Logging In</h1>
@@ -390,7 +420,7 @@ h1, h2, h3, .submit { font-weight: 800; letter-spacing: -.02em; }
           <svg class="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
         </button>
       </div>
-      <button class="back" type="button" data-go="reset" style="margin-top:18px">&gt; Forgot username or password?</button>
+      <button class="back" type="button" data-go="reset">&gt; Forgot username or password?</button>
     </div>
     <div class="auth-side">
       <div class="status" data-el="status" role="status" aria-live="polite"></div>
@@ -399,7 +429,7 @@ h1, h2, h3, .submit { font-weight: 800; letter-spacing: -.02em; }
   </div>
 </section>
 
-<section class="view" id="v-reset">
+<section class="view authv" id="v-reset">
   <div class="auth" data-form="reset">
     <div class="auth-main">
       <h1 class="auth-h" tabindex="-1">&gt; Reseting</h1>
@@ -590,26 +620,25 @@ h1, h2, h3, .submit { font-weight: 800; letter-spacing: -.02em; }
 
 const LANG_KEY = 'otan_lang';
 const LANGS = ['en', 'ru', 'es'];
-const PER_PAGE = 9;
 
 const I18N = {
   en: {
     title: 'A tech companion', sub: 'Service at cost, complete freedom',
-    signup: 'Sign up', login: 'Log in', terms: 'Terms', sales: 'Sales', support: 'Support',
+    signup: 'Sign up', login: 'Log in', terms: 'Terms', sales: 'Sales',
     logout: 'Log Out', delete: 'Delete', cancel: 'Cancel', deleteQ: 'The action is beyond retrieve. Are you sure?',
-    explore: 'Explore products', prev: 'Previous page', next: 'Next page', pages: 'Pages'
+    explore: 'Explore products', prev: 'Previous page', next: 'Next page', pages: 'Pages', back: 'Back'
   },
   ru: {
     title: 'Технологический компаньон', sub: 'Сервис по себестоимости, полная свобода',
-    signup: 'Регистрация', login: 'Войти', terms: 'Условия', sales: 'Продажи', support: 'Поддержка',
+    signup: 'Регистрация', login: 'Войти', terms: 'Условия', sales: 'Продажи',
     logout: 'Выйти', delete: 'Удалить', cancel: 'Отмена', deleteQ: 'Действие необратимо. Вы уверены?',
-    explore: 'К продуктам', prev: 'Предыдущая страница', next: 'Следующая страница', pages: 'Страницы'
+    explore: 'К продуктам', prev: 'Предыдущая страница', next: 'Следующая страница', pages: 'Страницы', back: 'Назад'
   },
   es: {
     title: 'Un compañero tecnológico', sub: 'Servicio a coste, libertad total',
-    signup: 'Registrarse', login: 'Iniciar sesión', terms: 'Términos', sales: 'Ventas', support: 'Soporte',
+    signup: 'Registrarse', login: 'Iniciar sesión', terms: 'Términos', sales: 'Ventas',
     logout: 'Cerrar sesión', delete: 'Eliminar', cancel: 'Cancelar', deleteQ: 'La acción es irreversible. ¿Seguro?',
-    explore: 'Ver productos', prev: 'Página anterior', next: 'Página siguiente', pages: 'Páginas'
+    explore: 'Ver productos', prev: 'Página anterior', next: 'Página siguiente', pages: 'Páginas', back: 'Atrás'
   }
 };
 
@@ -629,8 +658,32 @@ const PRODUCTS = [
       ru: 'Текст, изображение или референс: Synapse превращает их в готовое 4K-видео за минуты.',
       es: 'Texto, imagen o referencia: Synapse lo convierte en vídeo 4K terminado en minutos.'
     }
+  },
+  {
+    slug: 'odyssey', name: 'Odyssey', tag: 'Chess',
+    desc: {
+      en: 'Open-source 3000+ Elo chess bot. Built for everyone: enthusiasts and professionals.',
+      ru: 'Открытый шахматный бот 3000+ Elo. Для всех: от энтузиастов до профессионалов.',
+      es: 'Bot de ajedrez de código abierto de más de 3000 Elo. Para todos: aficionados y profesionales.'
+    }
+  },
+  {
+    slug: 'micron', name: 'Micron', tag: 'Computer',
+    desc: {
+      en: 'A compact educational device built around STM32 and OLED-display.',
+      ru: 'Компактное учебное устройство на базе STM32 и OLED-дисплея.',
+      es: 'Dispositivo educativo compacto basado en STM32 y pantalla OLED.'
+    }
   }
 ];
+
+function perPage() {
+  const w = innerWidth, h = innerHeight;
+  if (w <= 640) return h < 640 ? 2 : 3;
+  if (w <= 940) return h < 560 ? 2 : 6;
+  return h < 560 && matchMedia('(pointer: coarse)').matches ? 3 : 9;
+}
+let pp = perPage();
 
 const $  = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -798,9 +851,9 @@ function renderPager(total) {
 }
 
 function renderProducts() {
-  const total = Math.max(1, Math.ceil(PRODUCTS.length / PER_PAGE));
+  const total = Math.max(1, Math.ceil(PRODUCTS.length / pp));
   page = Math.min(page, total - 1);
-  const slice = PRODUCTS.slice(page * PER_PAGE, page * PER_PAGE + PER_PAGE);
+  const slice = PRODUCTS.slice(page * pp, page * pp + pp);
   pgrid.classList.remove('in');
   pgrid.replaceChildren(...slice.map(productCard));
   void pgrid.offsetWidth;
@@ -824,6 +877,7 @@ function setLang(l, save) {
   document.documentElement.lang = l;
   $$('[data-i18n]').forEach(n => { n.textContent = I18N[l][n.dataset.i18n]; });
   lens.setAttribute('aria-label', I18N[l].explore);
+  $('#pBack').setAttribute('aria-label', I18N[l].back);
   $$('#lang button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.lang === l)));
   $('#lang').style.setProperty('--i', LANGS.indexOf(l));
   setPrivLang(l === 'ru' ? 'ru' : 'en');
@@ -841,6 +895,19 @@ $('#privLang').addEventListener('click', e => {
   const changed = !b.classList.contains('active');
   setLang(b.dataset.lang, true);
   if (changed) playIn($('[data-lang-block]:not([hidden])'));
+});
+
+let rz = 0;
+addEventListener('resize', () => {
+  clearTimeout(rz);
+  rz = setTimeout(() => {
+    const n = perPage();
+    if (n === pp) return;
+    const first = page * pp;
+    pp = n;
+    page = Math.floor(first / pp);
+    renderProducts();
+  }, 150);
 });
 
 const USER_CHARS = /^[A-Za-z0-9_]+$/;
@@ -1014,25 +1081,16 @@ function playIn(...roots) {
 const VIEWS = ['welcome', 'products', 'signup', 'login', 'reset', 'privacy'];
 const GUEST_ONLY = ['signup', 'login', 'reset'];
 
-let current = null, prev = null, animated = null;
+let current = null, prev = null, seq = 0;
 
 function go(name) {
   if (location.hash === '#' + name) route(); else location.hash = name;
 }
-function route() {
-  let name = location.hash.slice(1);
-  if (!VIEWS.includes(name)) name = 'welcome';
-  if (session && GUEST_ONLY.includes(name)) {
-    const n = nextUrl();
-    if (n) { location.replace(n); return; }
-    name = 'welcome'; history.replaceState(null, '', '#welcome');
-  }
 
-  const view = name === 'products' ? 'welcome' : name;
-  const wasLanding = document.body.dataset.view === 'welcome';
-
-  if (name !== current) { prev = current; current = name; }
-  $$('.view').forEach(v => v.classList.toggle('active', v.id === 'v-' + view));
+function activate(view, from) {
+  const target = $('#v-' + view);
+  if (from) from.getAnimations().forEach(a => a.cancel());
+  $$('.view').forEach(v => v.classList.toggle('active', v === target));
   document.body.dataset.view = view;
 
   if (view === 'signup') {
@@ -1044,17 +1102,31 @@ function route() {
     if (view === 'login' && notice) { f.lock = notice; notice = null; }
     refresh(f);
   }
-  if (view !== animated) {
-    animated = view;
-    if (view !== 'welcome') playIn($('#v-' + view), $('.legal-foot'));
+  if (view === 'welcome') startTypewriter();
+  window.scrollTo(0, 0);
+  const h = $(`#v-${view} h1`);
+  if (h && view !== 'welcome') h.focus({ preventScroll: true });
+  if (!REDUCED.matches && from !== target) {
+    target.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: 'ease-out' });
   }
-  if (name === 'products') {
-    $('#products').scrollIntoView({ behavior: wasLanding && !REDUCED.matches ? 'smooth' : 'auto' });
-  } else {
-    window.scrollTo(0, 0);
-    const h = $(`#v-${view} h1`);
-    if (h && view !== 'welcome') h.focus({ preventScroll: true });
+}
+
+function route() {
+  let name = location.hash.slice(1);
+  if (!VIEWS.includes(name)) name = 'welcome';
+  if (session && GUEST_ONLY.includes(name)) {
+    const n = nextUrl();
+    if (n) { location.replace(n); return; }
+    name = 'welcome'; history.replaceState(null, '', '#welcome');
   }
+  if (name !== current) { prev = current; current = name; }
+
+  const id = ++seq;
+  const target = $('#v-' + name);
+  const from = $('.view.active');
+  if (!from || from === target || REDUCED.matches) { activate(name, from); return; }
+  const out = from.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease-in', fill: 'forwards' });
+  out.onfinish = () => { if (id === seq) activate(name, from); };
 }
 window.addEventListener('hashchange', route);
 document.addEventListener('click', e => {
