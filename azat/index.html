@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="light">
 <title>Azat AI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,22 +13,24 @@
 <style>
 
 :root {
-  --bg: #fff;
-  --ink: #004AAD;
+  --bg: transparent;
+  --ink: #fff;
+  --on: #000;
   --red: #d1242f;
-  --hover: #eef3fb;
+  --hover: rgba(255, 255, 255, .14);
   --accent: var(--ink);
   --font: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --topbar-h: 68px;
-  color-scheme: light;
+  color-scheme: dark;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
-  margin: 0; background: var(--bg); color: var(--ink);
+  margin: 0; background: #000; color: var(--ink);
   font-family: var(--font); font-weight: 400; line-height: 1.2;
 }
 body.has-topbar { padding-top: var(--topbar-h); }
+body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: url('IMG_4387.png') center / cover no-repeat; }
 button, input { font-family: inherit; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
@@ -51,7 +53,7 @@ h1:focus { outline: none; }
 .otan-topbar {
   display: none; position: fixed; inset: 0 0 auto 0; height: var(--topbar-h); z-index: 50;
   align-items: center; justify-content: space-between; gap: 12px;
-  padding: 0 clamp(14px, 3vw, 36px); background: var(--bg); border-bottom: 3px solid var(--ink);
+  padding: 0 clamp(14px, 3vw, 36px); background: var(--bg); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 3px solid var(--ink);
 }
 .otan-topbar[data-mode="always"], body.authed .otan-topbar { display: flex; }
 
@@ -79,7 +81,7 @@ h1:focus { outline: none; }
 
 .tb-menu {
   position: absolute; top: calc(100% + 8px); left: 0; z-index: 60;
-  width: min(86vw, 280px); padding: 8px; background: var(--bg);
+  width: min(86vw, 280px); padding: 8px; background: var(--bg); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
   border: 4px solid var(--ink); border-radius: 18px;
   opacity: 0; visibility: hidden; transform: translateY(-6px) scale(.98); transform-origin: top left;
   transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s;
@@ -123,14 +125,14 @@ h1:focus { outline: none; }
   border-radius: 12px; padding: 3px 10px; cursor: pointer; transition: transform .2s ease;
 }
 .lang-toggle button:hover { transform: scale(.94); }
-.lang-toggle button.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.lang-toggle button.active { background: var(--accent); border-color: var(--accent); color: var(--on); }
 
 @media (max-width: 1280px) {
   .tb-burger { display: grid; }
   .tb-links {
     display: none; position: fixed; top: var(--topbar-h); left: 0; right: 0; z-index: 55;
     flex-direction: column; align-items: flex-start; gap: 4px; margin: 0;
-    padding: 12px clamp(14px, 3vw, 36px) 18px; background: var(--bg); border-bottom: 3px solid var(--ink);
+    padding: 12px clamp(14px, 3vw, 36px) 18px; background: var(--bg); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 3px solid var(--ink);
   }
   .tb-links.open { display: flex; }
   .tb-links a { font-size: 24px; padding: 6px 0; }
@@ -215,7 +217,7 @@ body[data-accent="lime"]   { --accent: var(--ink); }
 
 .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: clamp(18px, 3vw, 28px); }
 .tag { border: 4px solid var(--ink); border-radius: 999px; padding: 6px 20px; font-size: clamp(18px, 2.4vw, 26px); }
-.tag.featured { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.tag.featured { background: var(--accent); border-color: var(--accent); color: var(--on); }
 
 /* benchmarks */
 .bench { display: grid; gap: clamp(14px, 2vw, 22px); }
