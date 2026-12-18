@@ -327,6 +327,34 @@
   .pill.active .new-badge { background: #000; color: #fff; }
   #chatBar.locked, #modelsPanel.locked { opacity: 0.5; pointer-events: none; }
 
+
+  body { transition: padding-left 0.2s; }
+  #side { position: fixed; top: 0; left: 0; bottom: 0; width: 260px; z-index: 5; display: flex; flex-direction: column; gap: 8px; padding: 12px; background: var(--bg); border-right: 1px solid var(--border); transform: translateX(-100%); transition: transform 0.2s; }
+  body.side-open #side { transform: none; }
+  #scrim { position: fixed; inset: 0; z-index: 4; background: rgba(0,0,0,0.6); display: none; }
+  body.side-open #scrim { display: block; }
+  @media (min-width: 900px) { body.side-open { padding-left: 260px; } body.side-open #scrim { display: none; } }
+  #newChat { width: 100%; height: auto; padding: 10px; font: 600 13px 'Montserrat', Arial, sans-serif; }
+  #tabs { flex-direction: column; overflow-x: hidden; overflow-y: auto; gap: 4px; }
+  .tab { width: 100%; padding: 2px; }
+  .tab-name { flex: 1; text-align: left; max-width: none; }
+  .tab-ico { opacity: 0; }
+  .tab:hover .tab-ico, .tab.active .tab-ico { opacity: 1; }
+  .tab-rename { flex: 1; width: auto; min-width: 0; }
+  .side-foot { display: flex; flex-direction: column; gap: 4px; padding-top: 8px; border-top: 1px solid var(--border); }
+  .side-foot button, #sideBtn { padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; background: none; color: var(--text); font: 600 13px 'Montserrat', Arial, sans-serif; text-align: left; cursor: pointer; }
+  .side-foot button:hover, #sideBtn:hover { border-color: var(--border-strong); }
+  #keysDlg { width: min(480px, 92vw); padding: 20px; border: 1px solid var(--border); border-radius: 16px; background: var(--bg); color: var(--text); }
+  #keysDlg::backdrop { background: rgba(0,0,0,0.7); }
+  .slot { display: grid; gap: 6px; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+  .slot input { padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text); font: 500 13px 'Montserrat', Arial, sans-serif; outline: none; }
+  .slot input:focus { border-color: var(--border-strong); }
+  .slot small { font-size: 12px; color: var(--text-light); }
+  .slot .err { font-size: 12px; color: var(--danger); }
+  .slot-row { display: flex; gap: 6px; }
+  #keysDlg button { flex: 1; padding: 9px; border: 1px solid var(--border); border-radius: 10px; background: none; color: var(--text); font: 600 13px 'Montserrat', Arial, sans-serif; cursor: pointer; }
+  #keysDlg button.main { background: var(--bubble-user); border-color: var(--bubble-user); color: #000; }
+
   ::-webkit-scrollbar { width: 8px; }
   ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
 </style>
@@ -360,9 +388,21 @@
   </div>
 </div>
 
-<div id="chatBar">
+<aside id="side">
+  <button id="newChat" type="button" data-i18n="newChat"></button>
   <div id="tabs"></div>
-  <button id="newChat" type="button">+</button>
+  <div class="side-foot">
+    <button id="keysBtn" type="button" data-i18n="keys"></button>
+    <button id="expBtn" type="button" data-i18n="exp"></button>
+    <button id="impBtn" type="button" data-i18n="imp"></button>
+  </div>
+</aside>
+<div id="scrim"></div>
+<dialog id="keysDlg"></dialog>
+<input type="file" id="impFile" accept=".json" hidden>
+<div id="chatBar">
+  <button id="sideBtn" type="button">☰</button>
+  <span style="flex:1"></span>
   <button id="modelsBtn" type="button" aria-expanded="false"></button>
 </div>
 <div id="modelsPanel" hidden></div>
@@ -421,17 +461,17 @@
 
   const I18N = {
     ru: { about: 'О нас', azat: 'Azat', sales: 'Отдел продаж', placeholder: 'Напишите сообщение...', send: 'Отправить',
-          typing: 'Печатает...', error: 'Ошибка', empty: '(пустой ответ)', expired: 'Срок действия Membership ID истёк',
-          loginTitle: 'Вход по Membership ID', loginHint: 'Введите ваш Membership ID', loginBtn: 'Войти',
-          loginBad: 'Неверный Membership ID', loginExpired: 'Срок действия этого Membership ID (96 часов) истёк',
+          typing: 'Печатает...', error: 'Ошибка', empty: '(пустой ответ)', expired: 'Срок действия Otan ID истёк',
+          loginTitle: 'Вход по Otan ID', loginHint: 'Введите ваш Otan ID', loginBtn: 'Войти',
+          loginBad: 'Неверный Otan ID', loginExpired: 'Срок действия этого Otan ID (96 часов) истёк',
           copy: 'Копировать', copied: 'Скопировано', download: 'Скачать', lines: 'строк',
           tooMany: 'Максимум 3 файла', tooBig: 'файл больше 100 КБ', notText: 'не текстовый файл',
           newChat: 'Новый чат', maxChats: 'Максимум 5 чатов', rename: 'Переименовать', del: 'Удалить',
           confirmDelete: 'Удалить чат', noChat: 'Создайте чат кнопкой +' },
     en: { about: 'About Us', azat: 'Azat', sales: 'Contact Sales', placeholder: 'Type a message...', send: 'Send',
-          typing: 'Typing...', error: 'Error', empty: '(empty response)', expired: 'Membership ID has expired',
-          loginTitle: 'Sign in with Membership ID', loginHint: 'Enter your Membership ID', loginBtn: 'Sign in',
-          loginBad: 'Invalid Membership ID', loginExpired: 'This Membership ID (96 hours) has expired',
+          typing: 'Typing...', error: 'Error', empty: '(empty response)', expired: 'Otan ID has expired',
+          loginTitle: 'Sign in with Otan ID', loginHint: 'Enter your Otan ID', loginBtn: 'Sign in',
+          loginBad: 'Invalid Otan ID', loginExpired: 'This Otan ID (96 hours) has expired',
           copy: 'Copy', copied: 'Copied', download: 'Download', lines: 'lines',
           tooMany: 'Max 3 files', tooBig: 'file is larger than 100 KB', notText: 'not a text file',
           newChat: 'New chat', maxChats: 'Max 5 chats', rename: 'Rename', del: 'Delete',
@@ -808,7 +848,7 @@
     inputEl.style.height = 'auto';
     inputEl.style.height = Math.min(inputEl.scrollHeight, 140) + 'px';
   }
-  const findModel = (id) => MODELS.find(m => m.id === id) || MODELS[0];
+  const findModel = (id) => allModels().find(m => m.id === id) || MODELS[0];
   const cur = () => chats.find(c => c.id === activeId) || null;
   const newId = () => 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
@@ -915,7 +955,7 @@
     const m = findModel(c ? c.model : DEFAULT_MODEL);
     modelsBtn.innerHTML = '';
     const label = document.createElement('span');
-    label.textContent = 'Models · ' + m.id;
+    label.textContent = 'Models · ' + (m.key ? m.name : m.id);
     modelsBtn.appendChild(label);
     if (MODELS.some(x => x.isNew)) modelsBtn.appendChild(badgeEl());
     const chev = document.createElement('span');
@@ -928,7 +968,7 @@
       modelsBtn.setAttribute('aria-expanded', 'false');
     }
     modelsPanel.innerHTML = '';
-    MODELS.forEach(x => {
+    allModels().forEach(x => {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'pill' + (c && x.id === c.model ? ' active' : '');
@@ -1144,7 +1184,7 @@
     const loadingEl = addMessage('loading', t('typing'));
 
     try {
-      const r = await fetch(API_BASE + '/api/chat', {
+      const r = model.key ? await byokCall(model, c.history) : await fetch(API_BASE + '/api/chat', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -1187,6 +1227,165 @@
     }
   });
   
+
+  Object.assign(I18N.ru, { keys: 'API ключи', exp: 'Экспорт чатов', imp: 'Импорт чатов', slot: 'Слот', label: 'Название', model: 'Модель', apikey: 'API ключ', save: 'Сохранить', remove: 'Удалить', close: 'Закрыть', keyBad: 'Проверьте поля и Base URL (https://)', keyLeft: 'дн. до повторного ввода', keyEmpty: 'Пусто', impBad: 'Неверный файл' });
+  Object.assign(I18N.en, { keys: 'API keys', exp: 'Export chats', imp: 'Import chats', slot: 'Slot', label: 'Label', model: 'Model', apikey: 'API key', save: 'Save', remove: 'Remove', close: 'Close', keyBad: 'Check the fields and Base URL (https://)', keyLeft: 'days until re-entry', keyEmpty: 'Empty', impBad: 'Invalid file' });
+
+  const KEYS_KEY = 'azat_keys';
+  const SIDE_KEY = 'azat_side';
+  const KEY_TTL = 7 * 864e5;
+  const SYS = 'You are Azat AI, an assistant by Otan Systems for low-level and embedded development. Reply in the language of the user if it is English, Russian or Spanish; for any other language reply in English. Write all code inside fenced Markdown code blocks with the language tag. Attached files arrive as blocks like [name/] ... [/name]; treat them as the contents of those files.';
+  const keysDlg = document.getElementById('keysDlg');
+  const impFile = document.getElementById('impFile');
+
+  const b64 = (u) => btoa(String.fromCharCode(...u));
+  const unb64 = (x) => Uint8Array.from(atob(x), ch => ch.charCodeAt(0));
+
+  function loadSlots() {
+    let all = [];
+    try { all = JSON.parse(localStorage.getItem(KEYS_KEY) || '[]'); } catch {}
+    const live = all.filter(k => k && k.exp > Date.now());
+    if (live.length !== all.length) saveSlots(live);
+    return live;
+  }
+  function saveSlots(list) { localStorage.setItem(KEYS_KEY, JSON.stringify(list)); }
+  function allModels() {
+    return MODELS.concat(loadSlots().map(k => ({ id: 'K' + k.slot, name: k.label, key: true, slot: k })));
+  }
+
+  function openDb() {
+    return new Promise((res, rej) => {
+      const r = indexedDB.open('azat', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('k');
+      r.onsuccess = () => res(r.result);
+      r.onerror = () => rej(r.error);
+    });
+  }
+  async function cryptoKey() {
+    const db = await openDb();
+    const found = await new Promise((res) => {
+      const q = db.transaction('k').objectStore('k').get('main');
+      q.onsuccess = () => res(q.result);
+      q.onerror = () => res(null);
+    });
+    if (found) return found;
+    const k = await crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+    await new Promise((res, rej) => {
+      const tx = db.transaction('k', 'readwrite');
+      tx.objectStore('k').put(k, 'main');
+      tx.oncomplete = res;
+      tx.onerror = () => rej(tx.error);
+    });
+    return k;
+  }
+  async function encKey(text) {
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await cryptoKey(), new TextEncoder().encode(text)));
+    return { iv: b64(iv), ct: b64(ct) };
+  }
+  async function decKey(k) {
+    const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(k.iv) }, await cryptoKey(), unb64(k.ct));
+    return new TextDecoder().decode(pt);
+  }
+
+  async function byokCall(model, history) {
+    const k = model.slot;
+    const fail = (msg, status) => ({ status, json: async () => ({ ok: false, error: msg }) });
+    try {
+      const key = await decKey(k);
+      const r = await fetch(k.url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+        body: JSON.stringify({ model: k.model, messages: [{ role: 'system', content: SYS }, ...history.slice(-7)] }),
+        signal: AbortSignal.timeout(300000)
+      });
+      const text = await r.text();
+      if (!r.ok) return fail('HTTP ' + r.status + ': ' + text.slice(0, 300), r.status);
+      const data = JSON.parse(text);
+      return { status: 200, json: async () => ({ ok: true, content: data.choices?.[0]?.message?.content ?? '' }) };
+    } catch (e) {
+      return fail(e.message, 0);
+    }
+  }
+
+  function renderKeys() {
+    const slots = loadSlots();
+    keysDlg.innerHTML = '';
+    for (let i = 1; i <= 3; i++) {
+      const k = slots.find(x => x.slot === i);
+      const box = document.createElement('div');
+      box.className = 'slot';
+      box.dataset.n = i;
+      const left = k ? Math.max(1, Math.ceil((k.exp - Date.now()) / 864e5)) : 0;
+      box.innerHTML = '<b>' + t('slot') + ' ' + i + '</b>' +
+        '<input data-f="label" maxlength="20" autocomplete="off">' +
+        '<input data-f="url" placeholder="https://api.openai.com/v1" autocomplete="off" spellcheck="false">' +
+        '<input data-f="model" placeholder="' + t('model') + '" autocomplete="off" spellcheck="false">' +
+        '<input data-f="key" type="password" placeholder="' + t('apikey') + '" autocomplete="off">' +
+        '<small>' + (k ? left + ' ' + t('keyLeft') : t('keyEmpty')) + '</small><div class="err"></div>' +
+        '<div class="slot-row"><button class="main" data-a="save" type="button">' + t('save') + '</button>' +
+        (k ? '<button data-a="remove" type="button">' + t('remove') + '</button>' : '') + '</div>';
+      const set = (f, v) => { box.querySelector('[data-f="' + f + '"]').value = v; };
+      set('label', k ? k.label : '');
+      set('url', k ? k.url : '');
+      set('model', k ? k.model : '');
+      keysDlg.appendChild(box);
+    }
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.dataset.a = 'close';
+    close.textContent = t('close');
+    keysDlg.appendChild(close);
+  }
+
+  keysDlg.addEventListener('click', async (e) => {
+    const btn = e.target.closest('button[data-a]');
+    if (!btn) return;
+    if (btn.dataset.a === 'close') { keysDlg.close(); return; }
+    const box = btn.closest('.slot');
+    const n = Number(box.dataset.n);
+    const list = loadSlots().filter(x => x.slot !== n);
+    if (btn.dataset.a === 'save') {
+      const v = (f) => box.querySelector('[data-f="' + f + '"]').value.trim();
+      let url = v('url').replace(/\/+$/, '');
+      if (!/\/chat\/completions$/.test(url)) url += '/chat/completions';
+      const ok = v('label') && v('model') && v('key') && (/^https:\/\//.test(url) || /^http:\/\/(localhost|127\.0\.0\.1)/.test(url));
+      if (!ok) { box.querySelector('.err').textContent = t('keyBad'); return; }
+      const enc = await encKey(v('key'));
+      list.push({ slot: n, label: v('label'), url, model: v('model'), exp: Date.now() + KEY_TTL, iv: enc.iv, ct: enc.ct });
+    }
+    saveSlots(list);
+    chats.forEach(c => { c.model = findModel(c.model).id; });
+    saveState();
+    renderKeys();
+    renderModels();
+  });
+
+  function setSide(on) {
+    document.body.classList.toggle('side-open', on);
+    localStorage.setItem(SIDE_KEY, on ? '1' : '0');
+  }
+  document.body.classList.toggle('side-open', (localStorage.getItem(SIDE_KEY) ?? (innerWidth >= 900 ? '1' : '0')) === '1');
+  document.getElementById('sideBtn').addEventListener('click', () => setSide(!document.body.classList.contains('side-open')));
+  document.getElementById('scrim').addEventListener('click', () => setSide(false));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && innerWidth < 900) setSide(false); });
+  tabsEl.addEventListener('click', (e) => { if (innerWidth < 900 && e.target.closest('.tab-name')) setSide(false); });
+
+  document.getElementById('keysBtn').addEventListener('click', () => { renderKeys(); keysDlg.showModal(); });
+  document.getElementById('expBtn').addEventListener('click', () => downloadText('azat-chats.json', JSON.stringify({ chats }, null, 1)));
+  document.getElementById('impBtn').addEventListener('click', () => impFile.click());
+  impFile.addEventListener('change', async () => {
+    try {
+      const d = JSON.parse(await impFile.files[0].text());
+      const list = d.chats.filter(c => c && Array.isArray(c.history) && Array.isArray(c.log)).slice(0, MAX_CHATS - chats.length);
+      list.forEach(c => chats.push({ id: newId(), name: String(c.name || 'chat').slice(0, MAX_NAME), model: findModel(c.model).id, history: c.history, log: c.log }));
+      if (list.length && !activeId) activeId = chats[0].id;
+      saveState();
+      renderAll();
+    } catch { showAttachErr(t('impBad')); }
+    impFile.value = '';
+  });
+
   loadDrafts();
   loadState();
   applyLang();
