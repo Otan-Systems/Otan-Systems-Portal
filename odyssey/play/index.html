@@ -439,7 +439,6 @@
       </div>
       <div><h2>Your side</h2><div class="seg" id="sides"></div></div>
       <div><h2>Mode</h2><div class="seg four" id="modes"></div></div>
-      <div><h2>Sound</h2><div class="seg"><button class="opt" id="soundBtn" type="button" aria-pressed="true">Sound on</button></div></div>
       <p class="err" id="err" role="alert"></p>
       <div class="actions">
         <button class="btn alt" id="resume" type="button" hidden>Resume game</button>
@@ -487,7 +486,7 @@
 <noscript><p class="noscript">Please enable JavaScript to play.</p></noscript>
 <script>
   const MODELS = [
-    { id: 'odyssey-v1', name: 'Odyssey v1', info: 'Open model · runs in your browser', src: '/odyssey/odyssey-v1/engine.js' }
+    { id: 'odyssey-v1', name: 'Odyssey v1', info: 'Open model · runs in your browser', srcs: ['../odyssey-v1/engine.js', '/odyssey/odyssey-v1/engine.js'] }
   ];
   const MODES = [
     { id: 'bullet', name: 'Bullet', min: 3 },
@@ -509,7 +508,7 @@
   const $ = id => document.getElementById(id);
 
   let Chess = null;
-  let prefs = { model: null, side: 'w', mode: 'blitz', sound: true };
+  let prefs = { model: null, side: 'w', mode: 'blitz' };
   let g = null;
   let pos = null;
   let view = 'settings';
@@ -569,7 +568,6 @@
       o.stop(t + 0.14);
     }
     function play(kind) {
-      if (!prefs.sound) return;
       unlock();
       if (!ctx) return;
       const t = ctx.currentTime;
@@ -626,41 +624,40 @@
     }
   }
 
-  function loadEngine(id) {
-  const reg = window.OdysseyModels;
-  if (reg && reg[id]) {
-    Chess = reg[id];
-    return Promise.resolve();
-  }
-  const m = MODELS.find(x => x.id === id);
-  const url = new URL(m.src, location.href).href;
-  return new Promise((resolve, reject) => {
-    const s = document.createElement('script');
-    s.src = url;
-    s.onload = () => {
-      if (window.OdysseyModels && window.OdysseyModels[id]) {
-        Chess = window.OdysseyModels[id];
-        resolve();
-      } else reject(new Error('File loaded, but it does not register ' + id + ': ' + url));
-    };
-    s.onerror = () => reject(new Error('Cannot fetch ' + url));
-    document.head.append(s);
-  });
-  }
-
-    const m = MODELS.find(x => x.id === id);
+  function loadScript(url) {
     return new Promise((resolve, reject) => {
       const s = document.createElement('script');
-      s.src = m.src;
-      s.onload = () => {
-        if (window.OdysseyModels && window.OdysseyModels[id]) {
-          Chess = window.OdysseyModels[id];
-          resolve();
-        } else reject(new Error('missing'));
+      s.src = url;
+      s.onload = resolve;
+      s.onerror = () => {
+        s.remove();
+        reject(new Error('Cannot fetch ' + s.src));
       };
-      s.onerror = () => reject(new Error('load'));
       document.head.append(s);
     });
+  }
+
+  async function loadEngine(id) {
+    const reg = window.OdysseyModels;
+    if (reg && reg[id]) {
+      Chess = reg[id];
+      return;
+    }
+    const m = MODELS.find(x => x.id === id);
+    let fail = null;
+    for (const url of m.srcs) {
+      try {
+        await loadScript(url);
+        if (window.OdysseyModels && window.OdysseyModels[id]) {
+          Chess = window.OdysseyModels[id];
+          return;
+        }
+        fail = new Error('File loaded, but it does not register ' + id + ': ' + new URL(url, location.href).href);
+      } catch (e) {
+        fail = e;
+      }
+    }
+    throw fail;
   }
 
   function opt(label, sub, on, fn) {
@@ -705,8 +702,6 @@
       save();
       refresh();
     })));
-    $('soundBtn').setAttribute('aria-pressed', String(prefs.sound));
-    $('soundBtn').textContent = prefs.sound ? 'Sound on' : 'Sound off';
   }
 
   function err(text) {
@@ -1038,7 +1033,7 @@
     Snd.unlock();
     try {
       await loadEngine(prefs.model);
-    } catch {
+    } catch (e) {
       err(e.message);
       return;
     }
@@ -1055,7 +1050,7 @@
     err('');
     try {
       await loadEngine(g.model);
-    } catch {
+    } catch (e) {
       err(e.message);
       return;
     }
@@ -1090,11 +1085,6 @@
     buildBoard();
     initMenu();
     $('modelBtn').addEventListener('click', () => setOpen(!$('models').classList.contains('open')));
-    $('soundBtn').addEventListener('click', () => {
-      prefs.sound = !prefs.sound;
-      save();
-      refresh();
-    });
     $('start').addEventListener('click', start);
     $('resume').addEventListener('click', resume);
     $('rematch').addEventListener('click', start);
