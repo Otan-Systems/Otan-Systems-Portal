@@ -1039,7 +1039,7 @@
     try {
       await loadEngine(prefs.model);
     } catch {
-      err('The model could not be loaded. Check your connection and try again.');
+      err(e.message);
       return;
     }
     const side = prefs.side === 'r' ? (Math.random() < 0.5 ? 1 : -1) : prefs.side === 'b' ? -1 : 1;
@@ -1056,7 +1056,7 @@
     try {
       await loadEngine(g.model);
     } catch {
-      err('The model could not be loaded. Check your connection and try again.');
+      err(e.message);
       return;
     }
     pos = Chess.fromFen(g.fen);
