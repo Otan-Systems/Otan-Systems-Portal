@@ -627,11 +627,27 @@
   }
 
   function loadEngine(id) {
-    const reg = window.OdysseyModels;
-    if (reg && reg[id]) {
-      Chess = reg[id];
-      return Promise.resolve();
-    }
+  const reg = window.OdysseyModels;
+  if (reg && reg[id]) {
+    Chess = reg[id];
+    return Promise.resolve();
+  }
+  const m = MODELS.find(x => x.id === id);
+  const url = new URL(m.src, location.href).href;
+  return new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = url;
+    s.onload = () => {
+      if (window.OdysseyModels && window.OdysseyModels[id]) {
+        Chess = window.OdysseyModels[id];
+        resolve();
+      } else reject(new Error('File loaded, but it does not register ' + id + ': ' + url));
+    };
+    s.onerror = () => reject(new Error('Cannot fetch ' + url));
+    document.head.append(s);
+  });
+  }
+
     const m = MODELS.find(x => x.id === id);
     return new Promise((resolve, reject) => {
       const s = document.createElement('script');
