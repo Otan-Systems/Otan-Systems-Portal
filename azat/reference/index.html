@@ -553,7 +553,7 @@
     </p>
     <div class="hero-meta">
       <div class="meta-pill"><strong>Published:</strong> 20 May 2026</div>
-      <div class="meta-pill"><strong>Updated:</strong> 9 November 2026</div>
+      <div class="meta-pill"><strong>Updated:</strong> 19 December 2026</div>
       <div class="meta-pill"><strong>HQ:</strong> Astana, Kazakhstan</div>
       <div class="meta-pill"><strong>Scope:</strong> Global · GDPR · CCPA/CPRA</div>
     </div>
@@ -587,25 +587,11 @@
         <div class="section-title">Core Philosophy &amp; Architecture</div>
       </div>
     </div>
-    <p>This Privacy Policy governs the data practices of <strong>Azat AI</strong>, a desktop application for systems and embedded programming operated by <strong>Otan Systems</strong>. Azat AI works on a <strong>bring-your-own-key</strong> basis: you enter your own API key, and the application sends requests directly from your device to the provider you configure. Otan Systems operates no server that receives your prompts, keys, or chats.</p>
+    <p>This Privacy Policy governs the data practices of <strong>Azat AI</strong>, a web application for systems and embedded programming operated by <strong>Otan Systems</strong>. You can use it in two ways: with <strong>Azat A1 and A2</strong>, models operated by Otan Systems and available after you sign in with your <strong>Otan ID</strong>, or on a <strong>bring-your-own-key</strong> basis, where you enter your own API key and your browser sends requests directly to the provider you configure.</p>
     <div class="card-grid">
-      <div class="card">
-        <div class="card-label">Architecture</div>
-        <div class="card-value">Direct Connection</div>
-        <div class="card-desc">Requests go from your device straight to the provider you choose. No Otan Systems server sits in between.</div>
-      </div>
-      <div class="card">
-        <div class="card-label">Data Sales</div>
-        <div class="card-value">Never</div>
-        <div class="card-desc">We do not sell, rent, or trade user information with any third party.</div>
-      </div>
-      <div class="card">
-        <div class="card-label">Guiding Principle</div>
-        <div class="card-value">Local by Default</div>
-        <div class="card-desc">Chats, keys, and the documentation base stay on your device.</div>
-      </div>
+<div class="card"><div class="card-label">Architecture</div><div class="card-value">Two Paths</div><div class="card-desc">With your own key, requests go from your browser straight to your provider. Azat A1/A2 requests pass through an Otan Systems server.</div></div><div class="card"><div class="card-label">Data Sales</div><div class="card-value">Never</div><div class="card-desc">We do not sell, rent, or trade user information with any third party.</div></div><div class="card"><div class="card-label">Guiding Principle</div><div class="card-value">Local by Default</div><div class="card-desc">Chats and API keys stay in your browser.</div></div>
     </div>
-    <p>By installing and using Azat AI, you acknowledge and agree to the data practices outlined in this Policy.</p>
+    <p>By using Azat AI, you acknowledge and agree to the data practices outlined in this Policy.</p>
   </section>
 
   <div class="divider"></div>
@@ -619,11 +605,12 @@
         <div class="section-title">Data We Do Not Collect</div>
       </div>
     </div>
-    <p>Azat AI sends nothing to Otan Systems. The following data is <strong>never collected or stored</strong> by us:</p>
+    <p>Otan Systems does not collect your chats into any database. The following data is <strong>never collected or stored</strong> by us:</p>
     <ul class="no-list">
-      <li>Prompts, model responses, or chat history</li>
-      <li>API keys</li>
-      <li>Names, email addresses, phone numbers, or account identifiers (Azat AI has no accounts and no sign-in)</li>
+      <li>Chat history (chats are stored only in your browser)</li>
+      <li>Your own API keys (they never reach Otan Systems)</li>
+      <li>Prompts and responses sent with your own key (they go directly to your provider)</li>
+      <li>Names, email addresses, or phone numbers (your Otan ID is the only sign-in credential)</li>
       <li>User passwords of any kind</li>
       <li>Payment card, bank, or crypto wallet data (Azat AI does not process payments)</li>
       <li>Identity documents or biometric data</li>
@@ -631,6 +618,7 @@
       <li>Usage analytics, behavioural tracking, telemetry, or crash reports</li>
       <li>Advertising identifiers and tracking cookies of any type</li>
     </ul>
+    <div class="highlight"><p><strong>Exception for Azat A1/A2:</strong> your prompt passes through our server on its way to the model (Section 4). Our application code does not save it, but the hosting infrastructure may keep standard technical logs.</p></div>
   </section>
 
   <div class="divider"></div>
@@ -644,27 +632,15 @@
         <div class="section-title">Local Data &amp; API Keys</div>
       </div>
     </div>
-
-    <div class="subsection">
-      <div class="subsection-title">3.1 Local Chat Storage</div>
-      <p>Each chat (up to 9) is stored on your device as two plain JSON files, <strong>{chat_name}_input.json</strong> and <strong>{chat_name}_output.json</strong>, in the application's data folder. They contain the original text of your messages and of the model's replies, including code. Otan Systems cannot access, recover, or export these files.</p>
-      <div class="highlight soft">
-        <strong>Important:</strong> Chat files are not encrypted by Azat AI and are saved exactly as written, without masking. Anyone with access to your user account on the device can read them. To erase a chat completely, delete its files. If you delete them or lose your device, the data cannot be restored.
-      </div>
-    </div>
-
-    <div class="subsection">
-      <div class="subsection-title">3.2 API Keys</div>
-      <p>You can keep up to <strong>3 API keys</strong>. Each key has a label (shown only in the interface), the key itself, a Base URL, a Model, and an expiration: 24 hours, 7, 30, or 90 days, or never. The key itself is kept in your operating system's secure storage (Windows Credential Manager; on Linux, the libsecret keyring). Chat files refer to a key only by its slot (<strong>first_key</strong>, <strong>second_key</strong>, <strong>third_key</strong>) and never contain the key.</p>
-      <div class="highlight soft">
-        <strong>Expiration:</strong> When a key's expiration time passes, it is deleted from your system's secure storage. Chats bound to it remain readable but stay inactive until you select another key.
-      </div>
-    </div>
-
-    <div class="subsection">
-      <div class="subsection-title">3.3 Documentation Base</div>
-      <p>The documentation base is installed together with the application and read from files on your device. The parts you tick in the Usage List are attached to your prompt locally. No search service or index run by Otan Systems is involved.</p>
-    </div>
+    <h3>3.1 Local Chat Storage</h3>
+    <p>Up to <strong>5 chats</strong> are stored in your browser (local storage) with the original text of your messages and of the model's replies, including code. Otan Systems cannot access, recover, or export them.</p>
+    <div class="highlight"><p><strong>Important:</strong> chats are not encrypted by Azat AI. Anyone with access to your browser profile on the device can read them. Clearing site data deletes them, and they cannot be restored. You can export your chats to a JSON file and import them back at any time.</p></div>
+    <h3>3.2 API Keys</h3>
+    <p>You can keep up to <strong>3 API keys</strong>. Each has a label, the key, a Base URL, and a model. The key is encrypted with AES-GCM using the browser's WebCrypto; the encryption key is non-extractable and kept in your browser's IndexedDB. The label, Base URL, and model are stored unencrypted. Chats refer to a key only by its slot, never contain it.</p>
+    <p><strong>Expiration:</strong> a saved key is deleted after <strong>7 days</strong> and you must enter it again. A chat bound to a deleted key switches to Azat A1.</p>
+    <div class="highlight"><p>This protects the key from being read as plain text in storage, but not from malicious browser extensions or scripts running on the page. Do not use API keys on shared or untrusted devices.</p></div>
+    <h3>3.3 Sign-In</h3>
+    <p>When you enter your Otan ID, it is checked by an Otan Systems server, and a session token is kept in your browser until it expires.</p>
   </section>
 
   <div class="divider"></div>
@@ -675,52 +651,15 @@
       <div class="section-icon">⚙️</div>
       <div class="section-title-group">
         <div class="section-num">Section 4</div>
-        <div class="section-title">Request Flow (Your Provider)</div>
+        <div class="section-title">Request Flow</div>
       </div>
     </div>
-    <p>To generate a response, your prompt must be transmitted to the AI provider you configured. This is necessary for the service to function, and Otan Systems is not part of this path.</p>
-
-    <div class="pipeline">
-      <div class="pipeline-step">
-        <div class="pipeline-left">
-          <div class="pipeline-dot"></div>
-          <div class="pipeline-line"></div>
-        </div>
-        <div class="pipeline-body">
-          <div class="pipeline-tag">Step 1 · Your Device</div>
-          <h4>Prompt Composed Locally</h4>
-          <p>Your message is composed on-device. The application assembles your prompt, the documentation you selected in the Usage List, the last 3 exchanges of the chat, and Azat's system instructions. Nothing is sent until you submit.</p>
-        </div>
-      </div>
-      <div class="pipeline-step">
-        <div class="pipeline-left">
-          <div class="pipeline-dot"></div>
-          <div class="pipeline-line"></div>
-        </div>
-        <div class="pipeline-body">
-          <div class="pipeline-tag">Step 2 · Your Provider</div>
-          <h4>Direct Request to the Provider You Configured</h4>
-          <p>The request is sent to the Base URL of the key bound to the chat, using your own key. Otan Systems does not receive a copy. The provider's terms, its privacy policy, and your account settings govern what it retains, and it may pass your request to model hosts under its own terms.</p>
-        </div>
-      </div>
-      <div class="pipeline-step">
-        <div class="pipeline-left">
-          <div class="pipeline-dot"></div>
-        </div>
-        <div class="pipeline-body">
-          <div class="pipeline-tag">Step 3 · Response</div>
-          <h4>Response Returned to Your Device</h4>
-          <p>The response is shown in the application, with code displayed in a built-in code viewer, and saved in the chat's local files. It is never seen by Otan Systems.</p>
-        </div>
-      </div>
+    <p>To generate a response, your prompt must be transmitted to a model provider. Which path it takes depends on the model you select.</p>
+    <div class="card-grid">
+<div class="card"><div class="card-label">Path 1 · Your Own Key</div><div class="card-value">Direct to Your Provider</div><div class="card-desc">Your browser sends the request to the Base URL you configured, using your key. Otan Systems does not receive a copy. The provider's terms and privacy policy govern what it retains.</div></div><div class="card"><div class="card-label">Path 2 · Azat A1/A2</div><div class="card-value">Through an Otan Systems Server</div><div class="card-desc">The request goes to our server, which forwards it to the model provider we use and returns the answer. Our application code does not store it.</div></div><div class="card"><div class="card-label">What Is Sent</div><div class="card-value">Your Chat Context</div><div class="card-desc">Your message, attached files, the last 3 exchanges of the chat, and Azat's system instructions. Nothing is sent until you submit.</div></div>
     </div>
-
-    <div class="highlight">
-      <strong>No Masking:</strong> Azat AI does not redact or mask anything before sending. Your provider receives the original text of your prompt and attached files, so do not include passwords, tokens, or other secrets in prompts.
-    </div>
-    <div class="highlight soft">
-      <strong>Network Logging:</strong> Your internet provider, your firewall, and your AI provider's infrastructure may generate their own logs (for example for rate-limiting or abuse protection). These are not controlled by Otan Systems and are subject to their own retention policies.
-    </div>
+    <div class="highlight"><p><strong>No Masking:</strong> Azat AI does not redact anything before sending. Your provider (and, for A1/A2, our server) receives the original text of your prompt and attached files, so do not include passwords, tokens, or other secrets in prompts.</p></div>
+    <div class="highlight"><p><strong>Network Logging:</strong> your internet provider, your firewall, our hosting infrastructure, and your AI provider may generate their own logs (for example for rate-limiting or abuse protection). These are subject to their own retention policies.</p></div>
   </section>
 
   <div class="divider"></div>
@@ -734,29 +673,13 @@
         <div class="section-title">Your API Key &amp; Billing</div>
       </div>
     </div>
-    <p>Azat AI does not sell AI usage. You bring your own API key from the provider of your choice and enter it in the application.</p>
-
+    <p>With your own key, Azat AI does not sell AI usage: you bring a key from the provider of your choice and enter it in the application.</p>
     <div class="card-grid">
-      <div class="card">
-        <div class="card-label">Billing</div>
-        <div class="card-value">Directly with Your Provider</div>
-        <div class="card-desc">Usage is charged to your provider account. Otan Systems never receives payment from you for AI usage.</div>
-      </div>
-      <div class="card">
-        <div class="card-label">Key Handling</div>
-        <div class="card-value">Stored on Your Device</div>
-        <div class="card-desc">Your key is kept in your system's secure storage and is used only to send your own requests to the provider you configured.</div>
-      </div>
+<div class="card"><div class="card-label">Billing</div><div class="card-value">Directly with Your Provider</div><div class="card-desc">Usage with your own key is charged to your provider account. Azat AI does not process payments.</div></div><div class="card"><div class="card-label">Key Handling</div><div class="card-value">Encrypted in Your Browser</div><div class="card-desc">Your key is used only to send your own requests to the provider you configured.</div></div>
     </div>
-
-    <div class="subsection">
-      <div class="subsection-title">5.1 Your Control</div>
-      <p>You can delete a key in the application at any time, or let it expire automatically. To stop all use of a key immediately, also revoke it in your provider account. Otan Systems never receives your key, so we cannot delete or revoke it for you.</p>
-    </div>
-
-    <div class="highlight">
-      <strong>Responsibility Notice:</strong> You are solely responsible for the costs, balance, rate limits, model capabilities, and security of your API key and provider account. If you suspect your key has been exposed, revoke it with your provider immediately and delete it from Azat AI. Otan Systems does not process payments, hold funds, or issue refunds. Billing questions and disputes must be directed to your provider.
-    </div>
+    <h3>5.1 Your Control</h3>
+    <p>You can delete a key in the application at any time, or let it expire after 7 days. To stop all use of a key immediately, also revoke it in your provider account. Otan Systems never receives your key, so we cannot delete or revoke it for you.</p>
+    <div class="highlight"><p><strong>Responsibility Notice:</strong> you are solely responsible for the costs, balance, rate limits, model capabilities, and security of your API key and provider account. If you suspect your key has been exposed, revoke it with your provider immediately and delete it from Azat AI. Billing questions and disputes must be directed to your provider.</p></div>
   </section>
 
   <div class="divider"></div>
@@ -773,23 +696,23 @@
 
     <div class="subsection">
       <div class="subsection-title">6.1 EEA Residents — GDPR</div>
-      <p>No account records, prompts, keys, or chats reach Otan Systems, so there is no personal data from Azat AI for us to access, correct, export, or erase. The data on your device stays under your own control, and data you send to your provider is governed by that provider. If you write to us by email, we use your address and message solely to reply to you.</p>
+      <p>Your own API keys and chats never reach Otan Systems, and your Otan ID is the only credential we process for sign-in. Prompts sent with Azat A1/A2 pass through our server without being stored by our application code. The data on your device stays under your own control, and data you send to your provider is governed by that provider. If you write to us by email, we use your address and message solely to reply to you.</p>
       <p>Your rights under GDPR, and how they apply here:</p>
       <div class="rights-grid">
         <div class="right-card">
           <div class="right-icon">📋</div>
           <div class="right-name">Access</div>
-          <div class="right-desc">Your chats are plain files on your device; we hold no copy</div>
+          <div class="right-desc">Your chats stay in your browser; we hold no copy</div>
         </div>
         <div class="right-card">
           <div class="right-icon">✏️</div>
           <div class="right-name">Rectification</div>
-          <div class="right-desc">Edit your local files as you wish</div>
+          <div class="right-desc">Edit your exported JSON files as you wish</div>
         </div>
         <div class="right-card">
           <div class="right-icon">🗑️</div>
           <div class="right-name">Erasure</div>
-          <div class="right-desc">Delete chat files and keys on your device; ask us to delete any email you sent us</div>
+          <div class="right-desc">Delete chats and keys in the app or clear site data; ask us to delete any email you sent us</div>
         </div>
         <div class="right-card">
           <div class="right-icon">⏸️</div>
@@ -799,7 +722,7 @@
         <div class="right-card">
           <div class="right-icon">📦</div>
           <div class="right-name">Portability</div>
-          <div class="right-desc">Chats are plain JSON files you can copy anywhere</div>
+          <div class="right-desc">Export chats to a JSON file you can keep anywhere</div>
         </div>
         <div class="right-card">
           <div class="right-icon">🏛️</div>
@@ -812,7 +735,7 @@
     <div class="subsection">
       <div class="subsection-title">6.2 California Residents — CCPA/CPRA</div>
       <div class="highlight soft">
-        Otan Systems does <strong>not sell or share</strong> your personal information, and Azat AI sends no data to Otan Systems. Requests you send to your chosen provider go directly from your device and are governed by that provider's terms.
+        Otan Systems does <strong>not sell or share</strong> your personal information, and Azat AI does not send your keys or chats to Otan Systems. Requests you send to your chosen provider go directly from your device and are governed by that provider's terms.
       </div>
       <p>California residents have the right to <strong>know</strong>, <strong>delete</strong>, and <strong>opt out</strong> of the sale or sharing of personal information. As we do not sell personal information, no opt-out mechanism is required. Contact us at <strong>otan-systems@proton.me</strong> for any other requests.</p>
     </div>
@@ -829,36 +752,9 @@
         <div class="section-title">Technical Security</div>
       </div>
     </div>
-    <p>Because everything stays on your device, security rests mainly on how your device and your keys are protected:</p>
-    <div class="security-grid">
-      <div class="sec-item">
-        <div class="sec-icon">🔐</div>
-        <div class="sec-text">
-          <h4>Secure Key Storage</h4>
-          <p>Your API key is kept in your operating system's secure storage and is never written to chat files.</p>
-        </div>
-      </div>
-      <div class="sec-item">
-        <div class="sec-icon">⏳</div>
-        <div class="sec-text">
-          <h4>Automatic Key Expiration</h4>
-          <p>A key can expire after 24 hours, 7, 30, or 90 days and is then removed from secure storage.</p>
-        </div>
-      </div>
-      <div class="sec-item">
-        <div class="sec-icon">🔒</div>
-        <div class="sec-text">
-          <h4>Encrypted Connection</h4>
-          <p>Requests go to the Base URL you configured. We recommend an https:// address so that traffic is encrypted in transit.</p>
-        </div>
-      </div>
-      <div class="sec-item">
-        <div class="sec-icon">📁</div>
-        <div class="sec-text">
-          <h4>Protect Local Files</h4>
-          <p>Chat files are plain JSON. Use your operating system's disk encryption and account protection to keep them private.</p>
-        </div>
-      </div>
+    <p>Because chats and keys stay in your browser, security rests mainly on how your device and browser are protected:</p>
+    <div class="card-grid">
+<div class="card"><div class="card-label">Encrypted Key Storage</div><div class="card-value">AES-GCM · WebCrypto</div><div class="card-desc">Your API key is encrypted before it is written to browser storage and is never part of chat data.</div></div><div class="card"><div class="card-label">Automatic Key Expiration</div><div class="card-value">7 Days</div><div class="card-desc">A saved key is deleted automatically and must be entered again.</div></div><div class="card"><div class="card-label">Encrypted Connection</div><div class="card-value">HTTPS Only</div><div class="card-desc">Requests to your provider must use an https:// Base URL (http:// is accepted only for localhost).</div></div><div class="card"><div class="card-label">Protect Local Data</div><div class="card-value">Your Device</div><div class="card-desc">Chats are not encrypted. Use disk encryption, account protection, and a trusted browser profile.</div></div>
     </div>
   </section>
 
@@ -893,7 +789,7 @@
 <!-- FOOTER -->
 <footer>
   <strong>Azat AI</strong> · Otan Systems · Astana, Republic of Kazakhstan
-  Originally published 20 May 2026 · Last updated 9 November 2026 · Designed to comply with GDPR, CCPA/CPRA. 
+  Originally published 20 May 2026 · Last updated 19 December 2026 · Designed to comply with GDPR, CCPA/CPRA. 
 </footer>
 
 </body>
