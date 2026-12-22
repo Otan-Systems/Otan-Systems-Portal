@@ -245,6 +245,11 @@ body:is([data-view="welcome"]) .site-foot { opacity: 1; visibility: visible; poi
 .pcard-terms { top: auto; bottom: 12px; }
 .pcard-main { padding-bottom: 60px; }
 .pcard-head { padding-right: 0; }
+@media (max-width: 640px) {
+.pcard { width: 100%; max-width: 300px; justify-self: center; }
+.pcard-view { border-radius: 21px 21px 0 0; }
+.pcard-desc { -webkit-line-clamp: 2; }
+}
 </style>
 </head>
 <body>
