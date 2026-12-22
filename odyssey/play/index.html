@@ -69,7 +69,9 @@
     padding: clamp(14px, 3.9vh, 30px) 0;
   }
 
-  .rail-right { right: 0; }
+  .rail-right { right: 0; display: flex; justify-content: center; align-items: flex-start; padding-top: clamp(14px, 3.9vh, 30px); }
+  .reset-btn { width: calc(100% - 6px); max-width: 90px; min-height: 40px; padding: 0; border: 2px solid var(--bg); border-radius: 12px; background: none; color: var(--bg); font: 700 clamp(11px, 1.4vw, 17px) var(--font); cursor: pointer; }
+  .reset-btn.armed { background: var(--bg); color: var(--ink); }
 
   .menu-btn {
     width: clamp(28px, 4.3vw, 58px);
@@ -419,7 +421,9 @@
     </a>
   </div>
 </aside>
-<div class="rail rail-right" aria-hidden="true"></div>
+<div class="rail rail-right">
+<button class="reset-btn" id="resetBtn" type="button" aria-live="polite">Reset</button>
+</div>
 
 <nav class="menu" id="menu" aria-label="Sections">
   <a href="/odyssey" target="_self">Odyssey</a>
@@ -1104,6 +1108,26 @@
       }
     }
     show('settings');
+  });
+    let resetTimer = 0;
+  $('resetBtn').addEventListener('click', () => {
+    const btn = $('resetBtn');
+    if (!btn.classList.contains('armed')) {
+      btn.classList.add('armed');
+      btn.textContent = 'Sure?';
+      resetTimer = setTimeout(() => {
+        btn.classList.remove('armed');
+        btn.textContent = 'Reset';
+      }, 3000);
+      return;
+    }
+    clearTimeout(resetTimer);
+    g = null;
+    token++;
+    try {
+      localStorage.removeItem(KEY);
+    } catch {}
+    location.reload();
   });
 </script>
 </body>
