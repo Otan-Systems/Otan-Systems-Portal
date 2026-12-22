@@ -748,7 +748,16 @@ function productCard(p, i) {
   const terms = el('a', 'pcard-terms', I18N[lang].terms);
   terms.href = '/' + p.slug + '/reference';
   terms.target = '_self';
-  card.append(main, terms);
+    const view = el('div', 'pcard-view');
+  const frame = el('iframe');
+  frame.tabIndex = -1;
+  frame.setAttribute('aria-hidden', 'true');
+  frame.setAttribute('scrolling', 'no');
+  frame.title = p.name;
+  view.append(frame);
+  new ResizeObserver(() => view.style.setProperty('--s', view.clientWidth / 1280)).observe(view);
+  fetch(main.href, { method: 'HEAD' }).then(r => { if (r.ok) frame.src = main.href; }).catch(() => {});
+  card.append(view, main, terms);
   return card;
 }
 
